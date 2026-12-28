@@ -87,4 +87,8 @@ Aufnahmen brauchen (`testaufnahmen.py`, `bahn3d/pruefe_netz.py`), laufen deshalb
 
 Geschrieben haben den Code zum größten Teil Claude Code und zum kleineren Codex, nach Vorgaben von [Ingo Eichhorst](https://github.com/ingo-eichhorst).
 
+## Lizenz
+
+[MIT](LICENSE). Ausgenommen sind die Schriften in `rundenzaehler/web/schriften/` (SIL Open Font License) und das Submodul carreralib (eigene MIT-Lizenz von Thomas Kemmer).
+
 Dies ist ein privates Bastelprojekt. Mit Carrera hat es nichts zu tun, Carrera und Wireless+ sind Marken ihrer Inhaber.
