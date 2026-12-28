@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#1D1712">
+<title>Renn-Cockpit</title>
+<link rel="icon" href="/zeichen.svg" type="image/svg+xml">
+<link rel="preload" href="/schriften/sofia-xc-kursiv.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/stil.css">
+</head>
+<body data-phase="training">
+
+<header class="kopf">
+  <div class="marke">
+    <h1>Renn-Cockpit</h1>
+    <p id="verbindung" data-art="sucht"><i></i><span>Verbinde …</span></p>
+  </div>
+  <div class="ampel klein" id="ampel" role="img" aria-label="Startampel"><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="lage">
+    <strong id="lage">Training</strong>
+    <span id="rennzeit"></span>
+  </div>
+</header>
+
+<main>
+  <ol id="zeilen" aria-label="Rennstand"></ol>
+  <section id="leer">
+    <h2 id="leer-titel">Bahn frei!</h2>
+    <p id="leer-text"></p>
+  </section>
+  <aside id="karte" aria-label="Bahn von oben" hidden>
+    <div class="kartenrahmen">
+      <span id="kartentext" role="status"></span>
+      <button id="karte-ein" class="haupt" hidden>Kamera einschalten</button>
+      <button id="karte-start" class="haupt" hidden></button>
+      <button id="karte-merken" class="leise" title="Speichert die letzte Minute der Kamera als Testaufnahme">Problem merken</button>
+      <div id="karte-wahl" role="group" aria-label="Ansicht"><button data-sicht="plan" aria-pressed="true">Plan</button><button data-sicht="kamera" aria-pressed="false">Kamera</button></div>
+      <div id="karte-bahn" role="group" aria-label="Diese Autos sind auf der Bahn"><span>Auf der Bahn:</span></div>
+      <div class="kartenflaeche">
+        <canvas id="kartenbild" role="img" aria-label="Autos auf der Bahn, von oben gesehen. Was jedes Auto gerade tut, steht im Rennstand."></canvas>
+        <img id="kartenkamera" alt="Bild der Kamera mit erkannter Strecke und Autos" hidden>
+      </div>
+    </div>
+  </aside>
+</main>
+
+<div id="meldungen" role="status" aria-live="polite"></div>
+
+<section id="ghostpult" aria-label="Ghostcar" hidden>
+  <strong>Ghostcar</strong>
+  <div class="wahl" role="group" aria-label="Tempo des Ghostcars">
+    <button id="k-langsamer" aria-label="Ghostcar langsamer">−</button>
+    <output id="ghosttempo">?</output>
+    <button id="k-schneller" aria-label="Ghostcar schneller">+</button>
+  </div>
+  <button id="k-tempotest" class="leise">Tempotest</button>
+  <p id="ghosttext"></p>
+  <ol id="ghostmessung" aria-label="Rundenzeit je Tempostufe"></ol>
+</section>
+
+<section id="band" aria-live="polite" hidden>
+  <span class="nummer" id="band-nummer" hidden></span>
+  <div><strong id="band-titel"></strong><span id="band-text"></span></div>
+  <em id="band-art"></em>
+</section>
+
+<div id="modi" role="group" aria-label="Modus">
+  <button data-modus="training"><i>Freies </i>Training</button>
+  <button data-modus="qualifying">Qualifying</button>
+  <button data-modus="rennen">Rennen</button>
+  <button data-modus="arcade">Arcade</button>
+</div>
+
+<footer class="pult">
+  <button id="k-training" class="leise">Zeiten löschen</button>
+  <div class="start">
+    <div class="wahl" role="group" aria-label="Länge">
+      <button id="k-weniger" aria-label="Kürzer">−</button>
+      <output id="rundenzahl">10</output>
+      <button id="k-mehr" aria-label="Länger">+</button>
+    </div>
+    <button id="k-rennen" class="haupt">Rennen starten</button>
+    <button id="k-arcade" class="leise">Ereignisse</button>
+  </div>
+  <button id="k-beenden" class="haupt ende">Rennen beenden</button>
+  <nav>
+    <button id="k-regler" class="leise" aria-haspopup="dialog">Regler</button>
+    <button id="k-karte" class="leise" aria-pressed="false">Karte</button>
+    <button id="k-ghost" class="leise" aria-pressed="false">Ghostcar</button>
+    <button id="k-fahrer" class="leise">Fahrer</button>
+    <button id="k-ergebnisse" class="leise">Ergebnisse</button>
+    <button id="k-ton" class="leise" aria-haspopup="dialog">Ton aus</button>
+  </nav>
+</footer>
+
+<section id="startwand" class="wand" hidden>
+  <p class="ueber" id="start-ueber">Rennen über 10 Runden</p>
+  <div class="ampel gross" id="ampel-gross" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+  <p id="start-plaetze"></p>
+  <h2 id="start-titel">Autos vor die Linie</h2>
+  <p id="start-text"></p>
+  <div class="knoepfe">
+    <button id="k-ohne-ampel" class="leise">Ohne Ampel starten</button>
+    <button id="k-abbrechen" class="leise">Abbrechen</button>
+  </div>
+</section>
+
+<div id="los" aria-hidden="true">Los!</div>
+
+<section id="zielwand" class="wand" hidden>
+  <div class="sieger">
+    <p class="wort" id="ziel-wort">Sieger</p>
+    <div class="schild"><span class="nummer" id="ziel-nummer"></span><h2 id="ziel-name"></h2></div>
+    <p id="ziel-zeile"></p>
+  </div>
+  <div class="tabelle"><table><thead><tr><th>Platz</th><th>Fahrer</th><th>Runden</th><th>Zeit</th><th>Beste</th></tr></thead><tbody id="ziel-tabelle"></tbody></table></div>
+  <div class="knoepfe">
+    <button id="k-revanche" class="haupt">Revanche</button>
+    <button id="k-ziel-arcade" class="haupt">Arcade starten</button>
+    <button id="k-zum-training" class="leise">Zum Training</button>
+  </div>
+</section>
+
+<dialog id="d-fahrer">
+  <form method="dialog" id="fahrerform">
+    <h2>Fahrer</h2>
+    <p class="hinweis">Die Nummer ist der Regler, auf den das Auto codiert ist.</p>
+    <div id="fahrerliste"></div>
+    <label class="feld">Mindestrundenzeit in Sekunden
+      <input id="mindest" type="number" min="0" max="60" step="0.1" inputmode="decimal">
+    </label>
+    <p class="hinweis">Schnellere Überfahrten zählen nicht. Das fällt auf, wenn zwei Autos auf denselben Regler codiert sind.</p>
+    <p class="fehler" id="fahrerfehler" role="alert"></p>
+    <div class="knoepfe"><button type="button" class="leise" data-zu>Schließen</button><button class="haupt" value="ok">Speichern</button></div>
+  </form>
+</dialog>
+
+<dialog id="d-regler">
+  <h2>Regler</h2>
+  <div class="reglerkopf">
+    <div id="regler-qr"></div>
+    <div>
+      <p>Mach dein Handy zum Regler oder lass eine KI gegen dich fahren.</p>
+      <p id="regler-adresse"></p>
+      <a class="haupt knopf" href="/regler" target="_blank">Auf diesem Gerät öffnen</a>
+    </div>
+  </div>
+  <p id="reglerfunk" class="hinweis"></p>
+  <ul id="reglerliste"></ul>
+  <div id="auge" hidden>
+    <div class="augekopf"><div><b>Kamera über der Bahn</b><small id="auge-text"></small></div><button type="button" id="k-auge" class="leise"></button></div>
+    <img id="auge-bild" alt="Bild der Kamera mit erkannter Strecke und Autos" hidden>
+  </div>
+  <p id="reglerfehler" class="fehler" role="alert"></p>
+  <div class="knoepfe"><button type="button" id="k-ki-halt" class="leise">Alle KI-Autos anhalten</button><button type="button" id="k-ki-start" class="leise">Alle an die Startlinie</button><button type="button" class="leise" data-zu>Schließen</button></div>
+</dialog>
+
+<dialog id="d-ergebnisse">
+  <h2>Ergebnisse</h2>
+  <div id="ergebnisliste"></div>
+  <div class="knoepfe"><button type="button" class="leise" data-zu>Schließen</button></div>
+</dialog>
+
+<dialog id="d-arcade">
+  <h2>Arcade</h2>
+  <p class="hinweis">Wer hinten liegt, bekommt einen Bonus. Wer vorn liegt, fängt sich eine Panne ein.</p>
+  <div class="tonkopf">
+    <b>Ereignisse kommen</b>
+    <div id="haeufigkeit" class="reihe" role="group" aria-label="Wie oft">
+      <button class="leise" data-wert="selten">selten</button><button class="leise" data-wert="normal">normal</button><button class="leise" data-wert="oft">oft</button>
+    </div>
+  </div>
+  <div id="ereignisliste" class="schalterliste"><section><h3>Boni</h3><div></div></section><section><h3>Pannen</h3><div></div></section></div>
+  <h3>Tempo der Autos</h3>
+  <p class="hinweis">Ereignisse mit <em class="braucht">Tempo</em> verstellen die Autos an der Control Unit. Ob das während der Fahrt klappt, zeigt der Test: Im Freien Training fahren und „Testen“ drücken. Klappt es nicht, schalte diese Ereignisse aus. Im Arcade-Rennen fahren alle höchstens mit Stufe 11, damit Luft für den Turbo bleibt. Danach gilt wieder das normale Tempo.</p>
+  <div class="temporeihe">
+    <span>Normales Tempo</span>
+    <div class="wahl" role="group" aria-label="Normales Tempo der Autos"><button id="k-tempo-weniger" aria-label="Langsamer">−</button><output id="normaltempo">15</output><button id="k-tempo-mehr" aria-label="Schneller">+</button></div>
+    <button id="k-tempo-normal" class="leise">Alle Autos darauf stellen</button>
+    <button id="k-tempo-test" class="leise">Testen</button>
+  </div>
+  <p id="arcadetext" class="hinweis" role="status"></p>
+  <div class="knoepfe"><button type="button" class="leise" data-zu>Schließen</button></div>
+</dialog>
+
+<dialog id="d-ton">
+  <h2>Geräusche</h2>
+  <p class="hinweis">Die Auswahl gilt nur für dieses Gerät.</p>
+  <div class="tonkopf">
+    <label><input id="ton-an" type="checkbox" class="schalter"> <b>Ton an</b></label>
+    <label class="laut">Lautstärke <input id="ton-laut" type="range" min="5" max="100" step="5"></label>
+  </div>
+  <div id="tonliste" class="schalterliste"></div>
+  <div class="knoepfe"><button type="button" class="leise" data-zu>Schließen</button></div>
+</dialog>
+
+<script src="/ton.js"></script>
+<script src="/qr.js"></script>
+<script src="/app.js"></script>
+<script src="/karte.js"></script>
+</body>
+</html>

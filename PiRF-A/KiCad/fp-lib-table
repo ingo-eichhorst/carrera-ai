@@ -1,0 +1,4 @@
+(fp_lib_table
+  (version 7)
+  (lib (name "PiRF")(type "KiCad")(uri "${KIPRJMOD}/PiRF.pretty")(options "")(descr "nRF24L01+ socket, module numbering"))
+)

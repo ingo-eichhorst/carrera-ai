@@ -1,0 +1,3 @@
+[submodule "rundenzaehler/carreralib"]
+	path = rundenzaehler/carreralib
+	url = https://github.com/tkem/carreralib.git

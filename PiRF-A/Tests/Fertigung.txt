@@ -1,0 +1,22 @@
+OK  7 Gerberlagen und 2 Bohrdateien, ZIP fehlerfrei
+OK  8 Konturelemente, je zwei Enden treffen sich
+OK  Platinenkontur 65 × 27 mm
+OK  56 Pads, beide Kupferlagen identisch zugeordnet
+OK  Jede durchkontaktierte Bohrung liegt auf einem Pad
+OK  48 × 1,0 mm und 8 × 0,8 mm PTH
+OK  H1 und H2 je 2,7 mm NPTH im Abstand 58 mm
+OK  J1 und J2, Raster, Lage, Reihenfolge und Orientierung von oben
+OK  J2.1 GND ↔ J1 [6, 9, 14, 20, 25, 30, 34, 39]
+OK  J2.2 3V3 ↔ J1 [17]
+OK  J2.3 CE ↔ J1 [15]
+OK  J2.4 CSN ↔ J1 [24]
+OK  J2.5 SCK ↔ J1 [23]
+OK  J2.6 MOSI ↔ J1 [19]
+OK  J2.7 MISO ↔ J1 [21]
+OK  J2.8 IRQ ↔ J1 [22]
+OK  5 V und Pin 1 ohne Leiterbahn
+OK  C1 Anschlussfolge ['/3V3', '/GND']
+OK  C2 Anschlussfolge ['/3V3', '/GND']
+OK  R1 Anschlussfolge ['/CE', '/GND']
+OK  R2 Anschlussfolge ['/CSN', '/3V3']
+Geprüft sind Exportstruktur, Padattribute und Bohrungen. Für die Leiterbahnen gilt der KiCad-DRC.

@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Regler">
+<meta name="theme-color" content="#1D1712">
+<title>Regler · Renn-Cockpit</title>
+<link rel="icon" href="/zeichen.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/stil.css">
+<link rel="stylesheet" href="/regler.css">
+</head>
+<body data-ansicht="wahl">
+
+<section id="wahl" class="ansicht">
+  <header class="kopf">
+    <div class="marke">
+      <h1>Regler</h1>
+      <p id="verbindung" data-art="sucht"><i></i><span>Verbinde …</span></p>
+    </div>
+    <a class="leise knopf" href="/">Zum Cockpit</a>
+  </header>
+  <div class="inhalt">
+    <p id="funkhinweis" class="warnung" role="status" hidden></p>
+    <h2>Such dir einen Platz</h2>
+    <ol id="plaetze"></ol>
+    <div class="fuss">
+      <button id="k-neu" class="haupt">Auto neu programmieren</button>
+      <button id="k-halt" class="leise" hidden>Alle KI-Autos anhalten</button>
+    </div>
+  </div>
+</section>
+
+<section id="anlernen" class="ansicht" hidden>
+  <header class="kopf">
+    <div class="marke"><h1>Programmieren</h1><p id="a-platz"></p></div>
+    <button id="k-a-abbrechen" class="leise">Abbrechen</button>
+  </header>
+  <div class="inhalt">
+    <div data-schritt="0">
+      <h2>Auf welchen Platz?</h2>
+      <p>Auf diese Nummer hört das Auto danach. Plätze mit echtem Handregler sind gesperrt.</p>
+      <div id="a-nummern"></div>
+    </div>
+    <div data-schritt="1">
+      <h2>Nur dieses Auto auf die Bahn</h2>
+      <p>Nimm alle anderen Autos herunter. Sonst bekommen sie dieselbe Nummer.</p>
+      <button id="k-a-allein" class="haupt">Es steht allein da</button>
+    </div>
+    <div data-schritt="2">
+      <h2>Drück CODE</h2>
+      <p>Drück an der Control Unit einmal die Taste CODE. Die erste LED leuchtet. Tippe dann hier auf die Weichentaste.</p>
+      <button id="k-a-taste" class="taste">Weichen&shy;taste</button>
+    </div>
+    <div data-schritt="3">
+      <h2>Mittlere LED an?</h2>
+      <p>Die LEDs 2 bis 4 gehen nacheinander an, die Lichter am Auto blinken. Leuchtet die mittlere LED dauerhaft, ist das Auto programmiert. Halte „Testen“ gedrückt, dann muss es langsam fahren.</p>
+      <div class="fuss">
+        <button id="k-a-test" class="taste flach">Testen</button>
+        <button id="k-a-nochmal" class="leise">Fährt nicht, noch einmal</button>
+      </div>
+      <h3>Fährt? Dann ans Steuer:</h3>
+      <div class="fuss">
+        <button id="k-a-fahren" class="haupt">Ich fahre</button>
+        <button id="k-a-ki" class="haupt">Die KI fährt</button>
+      </div>
+    </div>
+    <p id="a-fehler" class="fehler" role="alert"></p>
+  </div>
+</section>
+
+<section id="fahren" class="ansicht" hidden>
+  <header id="tafel">
+    <span class="nummer" id="f-nummer"></span>
+    <div class="wer"><b id="f-name"></b><small id="f-lage"></small></div>
+    <div class="zeit"><b id="f-letzte">–</b><small id="f-beste"></small></div>
+    <button id="k-aufhoeren" class="leise">Ende</button>
+  </header>
+  <p id="f-warnung" class="warnung" role="status" hidden></p>
+  <div id="f-ampel" class="ampel" hidden aria-label="Startampel"><i></i><i></i><i></i><i></i><i></i></div>
+  <button id="weiche" class="taste"><span>Weiche<small>oder zur Seite kippen</small></span></button>
+  <div id="gas" role="slider" aria-label="Gas" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" tabindex="0">
+    <div id="stoessel"><output id="prozent">0</output></div>
+    <span class="auf">Gas</span>
+    <span class="kipp">Daumen auflegen, Handy nach vorn kippen</span>
+  </div>
+  <footer>
+    <div id="hoechst" role="group" aria-label="Höchsttempo">
+      <button data-wert="sanft">Sanft</button><button data-wert="mittel">Mittel</button><button data-wert="voll">Voll</button>
+    </div>
+    <button id="k-seiten" class="leise" aria-label="Gas und Weiche tauschen">⇄</button>
+    <button id="k-neigen" class="leise" aria-pressed="false">Neigen</button>
+    <span id="laufzeit"></span>
+  </footer>
+</section>
+
+<dialog id="d-platz">
+  <h2 id="p-titel"></h2>
+  <p id="p-text" class="hinweis"></p>
+  <button id="k-p-fahren" class="haupt breit">Selbst fahren</button>
+  <div id="p-ki">
+    <h3>KI-Gegner</h3>
+    <div class="reihe">
+      <div class="wahl" role="group" aria-label="Rundenzeit der KI"><button id="k-p-schneller" aria-label="Schneller">−</button><output id="p-ziel"></output><button id="k-p-langsamer" aria-label="Langsamer">+</button></div>
+      <button id="k-p-ki" class="haupt">KI fahren lassen</button>
+      <button id="k-p-halt" class="leise">Anhalten</button>
+    </div>
+    <p id="p-kitext" class="hinweis"></p>
+  </div>
+  <p id="p-fehler" class="fehler" role="alert"></p>
+  <div class="knoepfe">
+    <button id="k-p-programmieren" class="leise">Auto programmieren</button>
+    <button id="k-p-frei" class="leise">Platz freigeben</button>
+    <button id="k-p-zu" class="leise">Schließen</button>
+  </div>
+</dialog>
+
+<dialog id="d-sicher">
+  <h2>Mit Neigen steuern</h2>
+  <p>Den Lagesensor gibt dein Handy nur auf einer verschlüsselten Seite frei. Gleich warnt der Browser vor dem Zertifikat, denn dein Mac hat es selbst ausgestellt.</p>
+  <p><b>iPhone:</b> Tippe auf „Details einblenden“, dann auf „öffne diese Website“.<br><b>Android:</b> Tippe auf „Erweitert“, dann auf „Weiter“.</p>
+  <div class="knoepfe">
+    <button id="k-s-zu" class="leise">Abbrechen</button>
+    <button id="k-s-weiter" class="haupt">Verschlüsselt öffnen</button>
+  </div>
+</dialog>
+
+<script src="/ton.js"></script>
+<script src="/regler.js"></script>
+</body>
+</html>

@@ -1,0 +1,19 @@
+SIMULATION • Datei statt Funk • lokale Prozesse statt SSH • keine Hardwaremessung
+fake3 → fake2 • 1000 kbit/s • 2440 MHz • 200 Pakete
+TX 200 Pakete ohne ACK • IRQ 200 • Start >2 ms verspätet 0 • größte Verspätung 0.51 ms (Host)
+RX 200/200 eindeutig • fehlen 0 • doppelt 0 • ohne IRQ beobachtet 0
+fake3 → fake2 • 250 kbit/s • 2440 MHz • 200 Pakete
+TX 200 Pakete ohne ACK • IRQ 200 • Start >2 ms verspätet 0 • größte Verspätung 1.19 ms (Host)
+RX 200/200 eindeutig • fehlen 0 • doppelt 0 • ohne IRQ beobachtet 0
+fake3 → fake2 • 2000 kbit/s • 2440 MHz • 200 Pakete
+TX 200 Pakete ohne ACK • IRQ 200 • Start >2 ms verspätet 0 • größte Verspätung 0.70 ms (Host)
+RX 200/200 eindeutig • fehlen 0 • doppelt 0 • ohne IRQ beobachtet 0
+fake2 → fake3 • 1000 kbit/s • 2440 MHz • 200 Pakete
+TX 200 Pakete ohne ACK • IRQ 200 • Start >2 ms verspätet 0 • größte Verspätung 0.29 ms (Host)
+RX 200/200 eindeutig • fehlen 0 • doppelt 0 • ohne IRQ beobachtet 0
+fake2 → fake3 • 250 kbit/s • 2440 MHz • 200 Pakete
+TX 200 Pakete ohne ACK • IRQ 200 • Start >2 ms verspätet 0 • größte Verspätung 0.48 ms (Host)
+RX 200/200 eindeutig • fehlen 0 • doppelt 0 • ohne IRQ beobachtet 0
+fake2 → fake3 • 2000 kbit/s • 2440 MHz • 200 Pakete
+TX 200 Pakete ohne ACK • IRQ 200 • Start >2 ms verspätet 0 • größte Verspätung 1.30 ms (Host)
+RX 200/200 eindeutig • fehlen 0 • doppelt 0 • ohne IRQ beobachtet 0

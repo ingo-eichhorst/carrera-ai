@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KI-Fahrer Simulation</title>
+<meta name="claude:search" content="Interaktive 3D-Simulation einer Carrera-Slotcar-Bahn mit bis zu fünf KI-Fahrern und fünf Gegnern, acht Strecken (eine mit drei Etagen, Wendel, langen Tunneln und einer verdeckten Weiche, eine Doppelacht mit überhöhter Steilkurve und zwei Brücken, ein NASCAR-Tri-Oval mit zwei Steilkurven, eine Acht mit ansteigender Steilkurve eine Wendel mit zwei Ebenen übereinander nach Plänen und die aktuelle Bahn mit zwei Doppelweichen, Brücke und Boxengasse, Teil für Teil aus dem Streckenplan), sieben Kamerapositionen und einstellbarer Bildrate von 1 bis 60 Bildern pro Sekunde. Jedes Auto hat ein eigenes, editierbares Fahrverhalten (Karosserie, Schwerpunkt, Reifen, Magnet oder Blei); das Heck bricht aus, prallt am Kiel-Anschlag zurück oder fliegt ab. Ein simuliertes Smartphone-Kamerabild wird live per Farbsegmentierung ausgewertet, auf die Strecke abgebildet und in Gasstufe und Weichentaste übersetzt, die über BLE an einen Funkadapter gehen. Eine Rennleitung erkennt im Kamerabild Abflüge und Unfälle (Weichenkollision, Auffahren), stoppt das Rennen über die Control Unit, wartet auf das Wiedereinsetzen und startet mit einer Startampel neu; der Schuldige eines Unfalls bekommt einen Strafpunkt. Im Tankmodus verbrauchen die Autos Tank und fahren zum Nachtanken durch die Boxengasse; die KI plant den Stopp aus dem Tankstand der Control Unit und fädelt an der Ausfahrt erst ein, wenn die Spur frei ist. Einen Gegner kann man selbst per Tastatur fahren. Man kann Risiko, BLE-Intervall, Gegner, Kameraposition und Bildrauschen verstellen und sieht Rundenzeiten, Abflüge, Strafpunkte und Latenzen.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Titillium+Web:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#121417;--panel:#1b1e22;--line:#2b2f35;--ink:#eceef1;--mut:#a1a9b3;--red:#e3061b;--yel:#f2c200;--hi:#ffffff}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Titillium Web",system-ui,sans-serif;overflow-x:clip}
+h1,h2{line-height:1.05;margin:0;font-weight:700}
+h1{font-size:clamp(28px,4vw,44px)}
+h2{font-size:clamp(22px,2.6vw,30px);margin-bottom:14px}
+p{margin:0}
+.wrap{max-width:1400px;margin:0 auto;padding:0 clamp(12px,2vw,24px)}
+header{border-bottom:4px solid var(--red);background:#0c0d0f}
+header .wrap{display:flex;flex-wrap:wrap;gap:8px 28px;align-items:end;padding-block:18px 16px}
+header p{color:var(--mut);max-width:70ch}
+main{padding-block:16px 40px;display:grid;gap:22px}
+figure{margin:0}
+figcaption{color:var(--mut);font-size:14px;margin-top:4px}
+canvas{display:block}
+.stage{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:14px}
+.scene{position:relative;aspect-ratio:16/10;background:#0b0c0e;border-radius:6px;overflow:hidden}
+.scene canvas{width:100%;height:100%;touch-action:none;cursor:grab}
+.board{position:absolute;left:8px;top:8px;display:grid;gap:2px;font-size:13px;pointer-events:none}
+.board div{background:#000a;padding:1px 8px;border-radius:4px;display:grid;grid-template-columns:12px 4.6em 8.4em 4.6em 6.4em auto;gap:6px;align-items:center;font-variant-numeric:tabular-nums;line-height:1.45;white-space:nowrap}
+.board .chip{width:12px;height:12px;border-radius:3px;display:inline-block}
+.board b{font-weight:600}
+.chip{width:10px;height:10px;border-radius:50%;display:inline-block}
+.toast{position:absolute;left:50%;top:42%;transform:translate(-50%,-50%);font-size:clamp(26px,4vw,46px);font-weight:700;color:var(--hi);background:var(--red);padding:2px 18px;border-radius:4px;opacity:0;transition:opacity .25s;pointer-events:none}
+.toast.on{opacity:1}
+.hint{position:absolute;right:10px;bottom:8px;font-size:13px;color:#fff9;pointer-events:none}
+.rlbox{position:absolute;right:8px;top:8px;display:flex;flex-direction:column;align-items:flex-end;gap:6px;max-width:min(430px,60%);pointer-events:none}
+.ampel{display:flex;gap:5px;background:#000c;padding:6px 8px;border-radius:6px;border:1px solid #333}
+.ampel i{width:16px;height:16px;border-radius:50%;background:#3a0b0e;display:block}
+.ampel i.on{background:#ff2a2a;box-shadow:0 0 10px #ff2a2a}
+.ampel.go i{background:#1f7a32;box-shadow:0 0 8px #2bd45a}
+.rlmsg{background:#000c;padding:4px 10px;border-radius:5px;font-size:14px;line-height:1.35;text-align:right}
+.rlmsg.stop{background:var(--red);color:#fff;font-weight:600}
+.rlbox button{pointer-events:auto;font-size:14px}
+.rl{background:var(--panel);border-radius:6px;padding:12px 14px;display:grid;gap:10px}
+.rl .rlctl{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:end}
+.rlgrid{display:grid;grid-template-columns:minmax(220px,1fr) minmax(260px,2fr);gap:14px}
+.rltab{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}
+.rltab th,.rltab td{text-align:left;padding:3px 8px;border-bottom:1px solid var(--line)}
+.rltab th{color:var(--mut);font-weight:400}
+.rllog{font-size:14px;color:var(--mut);max-height:190px;overflow:auto;margin:0;padding-left:18px}
+.rllog li{margin:2px 0}
+.rllog b{color:var(--ink);font-weight:600}
+.kbd{border:1px solid var(--line);border-radius:3px;padding:0 4px;font-size:12px}
+#plHold{touch-action:none;user-select:none}
+#plHold.on{background:var(--red);border-color:var(--red)}
+@media(max-width:900px){.rlgrid{grid-template-columns:1fr}}
+.eyes{display:grid;gap:10px;align-content:start}
+.camwrap{position:relative;aspect-ratio:16/9;background:#000;border-radius:6px;overflow:hidden}
+.camwrap canvas{position:absolute;inset:0;width:100%;height:100%}
+#camImg,#maskC{image-rendering:auto}
+.camctl{position:absolute;left:6px;right:6px;top:6px;display:flex;flex-wrap:wrap;gap:4px 14px;padding:4px 9px;background:rgba(10,11,13,.72);border-radius:6px;font-size:12px;color:var(--mut);z-index:2}
+.camctl label{display:flex;align-items:center;gap:6px}
+.camctl b{color:var(--ink);font-weight:600;font-variant-numeric:tabular-nums}
+.camctl input{width:90px;accent-color:var(--red)}
+.board .liv{color:var(--mut);font-size:12px;overflow:hidden;text-overflow:ellipsis}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pair canvas{width:100%;aspect-ratio:16/9;background:#000;border-radius:6px}
+.controls{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:end;background:var(--panel);padding:12px 14px;border-radius:6px}
+.ctl{display:grid;gap:2px;font-size:14px;color:var(--mut)}
+.ctl b{color:var(--ink);font-weight:600;font-variant-numeric:tabular-nums}
+.ctl.row{display:flex;gap:8px;align-items:center}
+button,select{font:inherit;font-size:16px;color:var(--ink);background:#2a2e34;border:1px solid #3a3f47;border-radius:5px;min-height:44px;padding:0 14px;cursor:pointer}
+button.main{background:var(--red);border-color:var(--red);font-weight:600;min-width:110px}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--yel);outline-offset:2px}
+input[type=range]{width:150px;accent-color:var(--red);height:28px}
+input[type=checkbox]{width:22px;height:22px;accent-color:var(--red)}
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(138px,1fr));gap:8px}
+.steps li{background:var(--panel);border-radius:6px;padding:10px 12px;position:relative;display:grid;gap:2px;align-content:start}
+.steps li:not(:last-child)::after{content:"";position:absolute;right:-8px;top:22px;border:6px solid transparent;border-left-color:var(--red)}
+.steps .n{font-size:13px;color:var(--red);font-weight:700}
+.steps h3{margin:0;font-size:17px;line-height:1.15}
+.steps .how{font-size:14px;color:var(--mut);line-height:1.3;min-height:2.6em}
+.steps .val{font-size:22px;font-weight:700;font-variant-numeric:tabular-nums;line-height:1.2}
+.steps .sub{font-size:14px;color:var(--mut);font-variant-numeric:tabular-nums}
+.signal{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:14px}
+.card{background:var(--panel);border-radius:6px;padding:14px}
+.gauge{display:flex;gap:3px;align-items:end;height:70px;margin:6px 0 4px}
+.gauge i{flex:1;background:#2c3037;border-radius:2px}
+.gauge i.on{background:var(--red)}
+.big{display:flex;gap:22px;align-items:baseline;flex-wrap:wrap}
+.big strong{font-size:48px;line-height:1;font-variant-numeric:tabular-nums}
+.lamp{display:inline-flex;gap:8px;align-items:center;font-size:17px}
+.lamp i{width:16px;height:16px;border-radius:50%;background:#2c3037;display:inline-block}
+.lamp.on i{background:var(--yel);box-shadow:0 0 12px var(--yel)}
+.bytes{font-family:ui-monospace,Menlo,monospace;font-size:16px;display:flex;gap:6px;flex-wrap:wrap;margin:4px 0}
+.bytes span{background:#0c0d0f;padding:2px 7px;border-radius:3px}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:2px 14px;font-size:15px;margin-top:8px;font-variant-numeric:tabular-nums}
+.kv dt{color:var(--mut)}.kv dd{margin:0}
+.bars{display:grid;gap:5px;margin-top:10px}
+.bars div{display:grid;grid-template-columns:11em 1fr 4em;gap:8px;align-items:center;font-size:14px}
+.bars span.b{height:12px;background:var(--red);border-radius:2px;display:block}
+.bars em{font-style:normal;text-align:right;font-variant-numeric:tabular-nums}
+.bars .sum span.b{background:var(--hi)}
+#telC{width:100%;height:340px}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:14px;color:var(--mut);margin-top:6px}
+.legend i{display:inline-block;width:18px;height:3px;vertical-align:middle;margin-right:6px}
+.notes{background:var(--panel);border-radius:6px;padding:12px 14px}
+.notes summary{cursor:pointer;font-weight:600;min-height:28px}
+.notes ul{margin:8px 0 0;padding-left:20px;color:var(--mut)}
+.notes li{margin:3px 0}
+.loading{position:absolute;inset:0;display:grid;place-items:center;color:var(--mut)}
+.veh{background:var(--panel);border-radius:6px;padding:14px;display:grid;gap:12px}
+.veh h2{margin:0}
+.veh p{color:var(--mut);max-width:95ch}
+.vbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.vbar span{color:var(--mut);font-size:14px;margin-right:4px}
+.vtabs{display:flex;flex-wrap:wrap;gap:6px}
+.vtabs button{display:inline-flex;gap:8px;align-items:center;min-height:40px;padding:0 12px;font-size:15px}
+.vtabs button[aria-pressed=true]{border-color:var(--hi);background:#3a3f47}
+.vtabs .chip{border-radius:3px;width:12px;height:12px}
+.vform{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px 22px}
+.vform .ctl input[type=range]{width:100%}
+.vlim{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px}
+.vlim div{background:#0c0d0f;border-radius:5px;padding:7px 10px;font-size:14px;color:var(--mut)}
+.vlim b{display:block;color:var(--ink);font-size:19px;font-variant-numeric:tabular-nums}
+.vlim div.min{outline:1px solid var(--red)}
+.vtab{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}
+.vtab th,.vtab td{text-align:left;padding:3px 8px;border-bottom:1px solid var(--line);white-space:nowrap}
+.vtab th{color:var(--mut);font-weight:400}
+.vtab td.r,.vtab th.r{text-align:right}
+.vscroll{overflow-x:auto}
+@media(max-width:900px){.stage,.signal{grid-template-columns:1fr}.steps li::after{display:none}}
+@media(prefers-reduced-motion:reduce){.toast{transition:none}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <h1>KI-Fahrer · Simulation</h1>
+  <p>Eine simulierte Bahn liefert das Kamerabild. Die KI sieht nur diese Pixel: Sie findet die bunten Autos als Unterschied zum leeren Bahnbild, erkennt jedes an Lackierung und Vorhersage, bestimmt Position und Tempo und erzeugt für jedes KI-Auto Gasstufe und Weichentaste. Die gehen über BLE an den Funkadapter, so wie später mit Smartphone und echter Bahn.</p>
+</div></header>
+
+<main class="wrap">
+  <section class="stage">
+    <div class="scene" id="sceneBox">
+      <div class="loading" id="loading">3D-Bibliothek wird geladen …</div>
+      <canvas id="gl" aria-label="3D-Ansicht der Rennbahn"></canvas>
+      <div class="board" id="board"></div>
+      <div class="toast" id="toast">Abflug!</div>
+      <div class="rlbox" id="rlbox" aria-live="polite">
+        <div class="ampel" id="ampel" title="Startampel der Control Unit"><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="rlmsg" id="rlMsg">Rennen läuft</div>
+        <button id="rlGo" hidden>Auto ist eingesetzt: weiter</button>
+      </div>
+      <div class="hint">Ziehen zum Drehen · Mausrad zum Zoomen</div>
+    </div>
+    <div class="eyes">
+      <figure>
+        <div class="camwrap"><canvas id="camImg" width="1280" height="720"></canvas><canvas id="camOv"></canvas>
+          <div class="camctl">
+            <label>Auflösung <b id="resV"></b><input type="range" id="res" min="0" max="2" value="1"></label>
+            <label>Bilder/s <b id="fpsV"></b><input type="range" id="fps" min="1" max="60" value="30"></label>
+          </div></div>
+        <figcaption>Kamerabild des Smartphones mit dem, was die KI erkennt: Rahmen je zugeordnetem Auto (gestrichelt: aus einem geteilten Fleck), gestrichelte Box ohne Fleck: verdecktes Auto dort, wo die KI es vermutet. Blau: Streckenränder aus der Kalibrierung.<br><span id="calInfo"></span><br><span id="appInfo"></span></figcaption>
+      </figure>
+      <div class="pair">
+        <figure><canvas id="maskC" width="1280" height="720"></canvas><figcaption>Vordergrund: Pixel, die sich vom leeren Bahnbild unterscheiden, gefärbt je zugeordnetem Auto (weiß: nicht zugeordnet, blau: Schatten)</figcaption></figure>
+        <figure><canvas id="mapC"></canvas><figcaption>Strecke: ● geschätzt, ○ tatsächlich, Strich = Unsicherheit bei verdeckten Autos, hellere Bänder = höhere Etagen</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="controls" aria-label="Steuerung">
+    <button class="main" id="run">Pause</button>
+    <button id="reset">Neustart</button>
+    <label class="ctl">Strecke
+      <select id="track"><option value="kurs">Kurs mit Schikane</option><option value="plan">Plan 2,60 × 1,50 m mit Brücke</option><option value="turm">Drei Etagen mit Wendel und Tunnel</option><option value="acht">Doppelacht mit Steilkurve und zwei Brücken</option><option value="nascar">NASCAR-Tri-Oval mit zwei Steilkurven</option><option value="plan2">Plan 2,20 × 1,80 m mit Steilkurve und Brücke</option><option value="deck">Plan 2,20 × 1,40 m mit zwei Ebenen übereinander</option><option value="aktuell" selected>Aktuelle Bahn 2,20 × 1,80 m mit zwei Doppelweichen</option></select></label>
+    <label class="ctl">KI-Autos <b id="nKIV"></b><input type="range" id="nKI" min="0" max="5" value="2"></label>
+    <label class="ctl">Gegner <b id="nOppV"></b><input type="range" id="nOpp" min="0" max="5" value="2"></label>
+    <label class="ctl">Gas Gegner <b id="oppGasV"></b><input type="range" id="oppGas" min="0" max="15" value="6"></label>
+    <label class="ctl">Gegner drücken Weichentaste <b id="oppSwV"></b><input type="range" id="oppSw" min="0" max="100" step="5" value="40"></label>
+    <label class="ctl">KI-Autos fahren
+      <select id="mode"><option value="ki">mit KI</option><option value="konst">mit konstantem Gas</option></select></label>
+    <label class="ctl">Konstantes Gas <b id="konstV"></b><input type="range" id="konst" min="0" max="15" value="9"></label>
+    <label class="ctl" title="100 % = das Heck fängt an zu rutschen. Darüber driftet das Auto; Abflüge ab etwa 120–130 %, ab 140 % fast jede Runde.">Risiko (Anteil der Rutschgrenze) <b id="riskV"></b><input type="range" id="risk" min="50" max="200" step="5" value="85"></label>
+    <label class="ctl">BLE-Intervall <b id="bleV"></b><input type="range" id="ble" min="15" max="60" step="5" value="15"></label>
+    <label class="ctl">Kamera
+      <select id="camPos"><option value="rand">Stativ vorn</option><option value="flach">Stativ vorn, flach</option><option value="steil">Stativ vorn, steil</option><option value="seite">Stativ an der Schmalseite</option><option value="ecke">Stativ an der Ecke</option><option value="hinten">Stativ hinten, versetzt</option><option value="oben">Galgen über der Bahn</option></select></label>
+    <label class="ctl">Ansicht
+      <select id="view"><option value="total">Übersicht</option><option value="chase">Verfolger</option><option value="cam">Kamerasicht</option></select></label>
+    <label class="ctl">Im Blick
+      <select id="focus"><option value="K1">KI 1</option></select></label>
+    <label class="ctl row"><input type="checkbox" id="noise" checked> Bildrauschen</label>
+    <label class="ctl row"><input type="checkbox" id="slow"> Zeitlupe ¼</label>
+    <button id="drop">BLE-Abbruch 1 s</button>
+  </section>
+
+  <section class="rl" aria-labelledby="rlH">
+    <h2 id="rlH" style="margin:0">Rennleitung: Abflüge, Unfälle, Strafpunkte</h2>
+    <p style="margin:0;color:var(--mut)">Die Rennleitung sieht nur das Kamerabild. Fehlt ein Auto in mehreren Bildern hintereinander dort, wo es laut Vorhersage und Sichtbarkeitskarte zu sehen sein müsste, ist es abgeflogen. Dann schaltet sie über die Control Unit den Fahrstrom ab, und alle Autos bleiben stehen. Sie wartet, bis das Auto wieder ruhig in der Spur steht und nichts Fremdes mehr im Bild ist (Hand, liegendes Auto). Dann lässt sie die Startampel laufen: fünf rote Lichter, gehen sie aus, geht es weiter. Fliegen zwei Autos zusammen ab oder schießt eins das andere hinaus, beurteilt sie aus der Spur der letzten halben Sekunde den Unfall: Wer in der Weiche zur anderen Spur zog, oder wer schneller von hinten auffuhr, bekommt einen Strafpunkt.</p>
+    <div class="rlctl">
+      <label class="ctl row"><input type="checkbox" id="rl" checked> Rennen bei Abflug stoppen</label>
+      <label class="ctl row"><input type="checkbox" id="unfall" checked> Unfälle (Berührung wirft Autos raus)</label>
+      <label class="ctl row" title="Nur auf Strecken mit Boxengasse (aktuelle Bahn): Die Autos verbrauchen Tank und müssen an die Box. Selbst gefahren: Weichentaste vor der Einfahrt, an der Tankstelle Gas los."><input type="checkbox" id="tank" checked> Tankmodus (Boxengasse)</label>
+      <label class="ctl">Streckenposten setzt ein nach <b id="marshalV"></b><input type="range" id="marshal" min="1" max="10" step="0.5" value="3"></label>
+      <label class="ctl row" title="Gegner 1 fährst du selbst: Gas mit ↑, W oder Leertaste halten, Weichentaste mit ↓ oder S"><input type="checkbox" id="player"> Gegner 1 selbst fahren</label>
+      <label class="ctl">Dein Gas <b id="plGasV"></b><input type="range" id="plGas" min="1" max="15" value="10"></label>
+      <button id="plHold" title="Gedrückt halten = Gas">Gas halten</button>
+      <span class="ctl">Gas <span class="kbd">↑</span> <span class="kbd">W</span> <span class="kbd">Leertaste</span> · Weiche <span class="kbd">↓</span> <span class="kbd">S</span></span>
+    </div>
+    <div class="rlgrid">
+      <table class="rltab" id="rlTab"></table>
+      <div><ol class="rllog" id="rlLog"></ol><p id="rlStats" style="margin:6px 0 0;font-size:14px;color:var(--mut)"></p></div>
+    </div>
+  </section>
+
+  <section class="veh" aria-labelledby="vehH">
+    <h2 id="vehH">Fahrzeuge und Fahrverhalten</h2>
+    <p>Jedes Auto hat ein eigenes Fahrverhalten. Vorn hält der Leitkiel das Auto im Schlitz, hinten nur die Haftung der Reifen (Gewicht plus Magnet). Reicht sie nicht, bricht das Heck aus. Der Kiel lässt nur einen begrenzten Winkel zu: Schlägt das Heck dort an, prallt es zurück in die Spur oder hebelt den Kiel heraus und das Auto fliegt ab. Hohe Autos ohne Magnet können kippen. Änderungen gelten sofort. Die KI kennt die Werte ihrer eigenen Autos (an der echten Bahn: einmal einmessen); für Gegner nimmt sie Serienwerte an. Die Startwerte sind Schätzungen für Carrera Digital 132 und streuen wie bei echten Autos aus der Kiste: Magnete von 25 bis 70 g, Reifen von abgefahren bis frisch, dazu Gewicht, Schwerpunkt, Motor und Leitkiel. So bricht das Heck je nach Auto zwischen 7,6 und 13,4 m/s² aus.</p>
+    <div class="vbar"><span>Für alle Autos:</span>
+      <button data-vpreset="standard">Standard (gestreut)</button><button data-vpreset="serie">Serie (je Karosserie gleich)</button><button data-vpreset="mix">Gemischtes Feld</button><button data-vpreset="blei">Blei statt Magnet</button><button data-vpreset="silikon">Silikonreifen</button><button data-vpreset="alt">Abgefahrene Reifen</button></div>
+    <div class="vtabs" id="vtabs" role="group" aria-label="Auto wählen"></div>
+    <div class="vform" id="vform"></div>
+    <div class="vlim" id="vlim"></div>
+    <div class="vscroll"><table class="vtab" id="vtab"></table></div>
+  </section>
+
+  <section>
+    <h2>Vom Pixel zum Gas, Bild für Bild</h2>
+    <ol class="steps" id="steps">
+      <li><span class="n">1</span><h3>Kamera</h3><p class="how">Smartphone auf Stativ, so viele Bilder, wie die Hardware auswertet</p><span class="val" id="v1">–</span><span class="sub" id="u1"></span></li>
+      <li><span class="n">2</span><h3>Erkennung</h3><p class="how">Unterschied zum leeren Bahnbild → Flecken → Aussehen + Vorhersage → welches Auto</p><span class="val" id="v2">–</span><span class="sub" id="u2"></span></li>
+      <li><span class="n">3</span><h3>Lokalisierung</h3><p class="how">Bildpunkt → Sichtstrahl → Stelle auf der Strecke; Kamera kalibriert sich an der Strecke</p><span class="val" id="v3">–</span><span class="sub" id="u3"></span></li>
+      <li><span class="n">4</span><h3>Zustand</h3><p class="how">Filter mit Fahrzeugmodell; sagt auch verdeckte Autos voraus</p><span class="val" id="v4">–</span><span class="sub" id="u4"></span></li>
+      <li><span class="n">5</span><h3>Entscheidung</h3><p class="how">Kurvenprofil, Vorausschau um die Latenz, Vordermann, Überholen</p><span class="val" id="v5">–</span><span class="sub" id="u5"></span></li>
+      <li><span class="n">6</span><h3>Steuersignal</h3><p class="how">Gasstufe 0–15 und Weichentaste</p><span class="val" id="v6">–</span><span class="sub" id="u6"></span></li>
+      <li><span class="n">7</span><h3>Übertragung</h3><p class="how">BLE → Adapter → Funkslot der Bahn</p><span class="val" id="v7">–</span><span class="sub" id="u7"></span></li>
+    </ol>
+  </section>
+
+  <section class="signal">
+    <div class="card">
+      <h2>Steuersignal an den Adapter</h2>
+      <div class="big"><strong id="gasBig">0</strong><span>Gasstufe von 15</span><span class="lamp" id="lamp"><i></i>Weichentaste</span></div>
+      <div class="gauge" id="gauge"></div>
+      <div>BLE-Nachricht an den Adapter (eigenes Format: Folgenummer, Anzahl, je KI-Auto Regler-ID und Gas, Bit 7 = Weichentaste)</div>
+      <div class="bytes" id="bytes"></div>
+      <dl class="kv">
+        <dt>Adapter</dt><dd id="adState">–</dd>
+        <dt>Funk zur Bahn</dt><dd>Beacon alle 16 ms, Antwort im Slot des Fahrers. Paketformat noch nicht gemessen, hier nur der Zeitablauf.</dd>
+      </dl>
+      <div class="bars" id="bars"></div>
+    </div>
+    <div class="card">
+      <h2>Runde im Blick: Tempo und Gas über die Strecke</h2>
+      <canvas id="telC"></canvas>
+      <div class="legend">
+        <span><i style="background:#fff;opacity:.85"></i>Soll (Haftgrenze × Risiko)</span>
+        <span><i style="background:var(--red)"></i>geschätzt aus dem Bild</span>
+        <span><i style="background:#8a929c"></i>tatsächlich</span>
+        <span><i style="background:#e3061b55;height:8px"></i>Gasstufe</span>
+        <span><i style="background:var(--yel)"></i>Weiche</span><span><i style="background:#a0aab955;height:8px"></i>Brücke, obere Etage</span><span><i style="background:#5a8cff55;height:8px"></i>für die Kamera unsichtbar (Tunnel)</span>
+      </div>
+    </div>
+  </section>
+
+  <details class="notes">
+    <summary>Annahmen und Grenzen dieser Simulation</summary>
+    <ul>
+      <li>Fahrphysik und Konstanten sind geschätzt: Höchsttempo 3,4 m/s, Spurabstand 10 cm, engster Radius 30 cm. Das Heck eines Serienautos (92 g, Magnet 45 g, Serienreifen) bricht ab etwa 10 m/s² Querbeschleunigung aus; der Kiel lässt 35° zu. Ob das Auto am Anschlag zurückprallt oder abfliegt, hängt von der Drehgeschwindigkeit des Hecks ab. Der Risikoregler bezieht sich auf die Rutschgrenze: Über 100 % driftet das Auto, fängt sich aber meist am Kiel-Anschlag. Abflüge beginnen je nach Auto bei 120–130 %, ab 140 % fliegt es fast jede Runde ab. Über etwa 160 % ändert sich wenig, weil dann das Höchsttempo begrenzt. In Tunneln fährt die KI höchstens mit 80 %. Steigungen ändern das Tempo hier nicht. An der echten Bahn müssen die Werte gemessen werden; sie sind im Abschnitt „Fahrzeuge“ einstellbar.</li>
+      <li>Kamera: sieben Positionen. Die Kalibrierung braucht keine Marken, nur die Strecke selbst. Neigung und Bildwinkel kommen als Startwert vom Telefon (Lagesensor, Kameradaten, hier mit 0,6° und 1,5 % Fehler), Position und Richtung findet die Suche selbst. Ohne diese Startwerte findet sie von schrägen Positionen aus nicht immer die richtige Lage.</li>
+      <li>Tunnel und verdeckte Etagen berechnet die KI nach der Kalibrierung aus der Kameralage: Für jede Stelle der Strecke weiß sie, ob die Kamera ein Auto dort sehen kann. Dort fährt das eigene Auto nach Modell und eigenem Gas weiter (mit 80 % des eingestellten Risikos). Fährt ein Gegner unbeobachtet über eine Weiche, ist seine Spur unklar; die KI rechnet dann mit ihm auf beiden Spuren, bis er wieder auftaucht.</li>
+      <li>Der Regler kennt das Fahrzeugmodell der Simulation genau. Deshalb kommt er hier selbst mit 1 Bild pro Sekunde um die Strecke: Zwischen den Bildern rechnet er mit dem Modell weiter. An der echten Bahn weichen Autos vom Modell ab, dort braucht es deutlich mehr Bilder. Wie viele, muss man messen.</li>
+      <li>Bildrate heißt hier: ausgewertete Bilder pro Sekunde. Bei weniger als 60 Bildern pro Sekunde wird angenommen, dass die Auswertung eines Bildes die ganze Bildperiode dauert (langsame Hardware). Die Regelung läuft davon unabhängig mit 60 Hz weiter.</li>
+      <li>Die Autos sind bunt wie echte Carrera-Autos: zehn Lackierungen, vereinfacht nach Modellen aus dem DIGITAL-132-Programm (drei Lancia Beta Montecarlo mit gleichem Strahlenmuster in anderen Farben, Ferrari 296 GT3 und Porsche 911 GT3 R in Weiß-Rot-Schwarz, zwei Mustang GT3 mit Nr. 64, Porsche 911 GT3 R Nr. 25, NASCAR Camaro Nr. 48, Mustang GTY „New Crow“). Die Erkennung sucht deshalb nicht mehr nach einer Farbe, sondern nach allem, was sich vom leeren Bahnbild unterscheidet. Welches Auto ein Fleck ist, entscheiden Aussehen (Farbverteilung hinten, Mitte, vorn, je Streckenabschnitt angelernt) und Vorhersage (wo müsste das Auto sein?) gemeinsam. Hängen zwei Autos in einem Fleck zusammen, wird er an der Bahnmitte oder quer zur Fahrtrichtung geteilt.</li>
+      <li>Startnummern sind auch in 1080p nur wenige Pixel breit und werden nicht gelesen. Sehr ähnliche Lackierungen hält vor allem die Vorhersage auseinander. Nach einer gemeinsamen Verdeckung kann eine Verwechslung passieren; das Aussehen korrigiert sie dann nach einigen Bildern. In echt hilft zusätzlich: Die KI kennt das Gas, das sie ihren Autos schickt, und die Control Unit meldet Rundenzeiten je Auto.</li>
+      <li>Das Hintergrundbild ist die leere Bahn (in echt: Median über einige Sekunden Fahrt). Schatten auf hellem Grund werden erkannt und abgezogen. Schwarze Teile auf dunklem Asphalt heben sich nur schwach ab.</li>
+
+      <li>Die Kamera braucht keine Marken. Beim Start sucht die KI die Kameralage (Position, Blickrichtung, Bildwinkel), bei der die hellen Ränder und Linien des bekannten Streckenmodells genau auf den hellen Streifen im Bild liegen: erst grob, dann fein (Gauss-Newton). Das dauert etwa eine Sekunde. Daraus wird zu jedem Bildpunkt der Sichtstrahl berechnet; an der Brücke ergibt er zwei mögliche Stellen, die Vorhersage entscheidet. Vorausgesetzt sind: die Strecke ist bekannt, ihre Ränder sind hell und gut zu sehen, und das Telefon steht ungefähr vor dem Tisch oder darüber. An der echten Bahn kommen Linsenverzeichnung und Beleuchtung dazu; Neigung und Bildwinkel kann ein echtes Telefon zusätzlich aus Lagesensor und Kameradaten liefern.</li>
+      <li>Verdeckte Autos (unter der Brücke, hinter anderen Autos) sagt die KI voraus: KI-Autos mit dem Fahrzeugmodell und dem selbst gesendeten Gas, Gegner mit ihrem zuletzt geschätzten Tempo auf ihrer Spur. Die Unsicherheit wächst mit der Zeit, und die KI hält entsprechend mehr Abstand. Das eigene verdeckte Auto fährt nach 0,4 s ohne Bild (bei weniger als 6 Bildern/s entsprechend länger) langsam mit Gasstufe 4 weiter. Nach 3 s ohne Bild wird ein Auto aufgegeben. Ein Gegner, der verdeckt die Weichentaste drückt oder stehen bleibt, ist nicht vorhersehbar: Die Vorhersage stimmt dann erst wieder, wenn er auftaucht. Wird ein Fleck plötzlich viel kleiner, ist das Auto teilweise verdeckt: Das Bild wird dann für dieses Auto verworfen.</li>
+      <li>Die Plan-Strecke ist aus Carrera-Teilen nachgebaut (Geraden 34,5 cm, Radius 1 = 30 cm, Radius 2 = 50 cm). Die Höhe der Brücke (8 cm) und die Rampen sind angenommen, die Boxengasse fehlt. Die Kurven stehen wie im Plan etwas über den Tisch.</li>
+      <li>Boxengasse (aktuelle Bahn): Sie liegt wie die Carrera-Boxengasse 30356 im Plan neben der inneren Spur der unteren Geraden. Die Einfahrt zweigt mit gedrückter Weichentaste ab, die Ausfahrt führt zurück in dieselbe Spur. Im Tankmodus hat jedes Auto 15 Tankstufen (wie die Control Unit). Angenommen, nicht gemessen: Vollgas leert den Tank in 40 s, im Rennen reicht er hier etwa zehn Runden, Nachtanken dauert etwa 5 s, mit leerem Tank fährt das Auto höchstens mit Gasstufe 5. Getankt wird nur, wenn das Auto an der Tankstelle steht und kein Gas gibt. Die KI liest Tankstand und „in der Box“ wie in echt verzögert aus dem Status der Control Unit. Sie plant den Stopp mit einer Runde Reserve, fährt nicht in eine volle Box und wartet an der Ausfahrt, bis sie vor dem nächsten Auto auf der Spur einfädeln kann. Gegner tanken bei 3 von 15. Unfälle an der Ausfahrt gehen auf das einfädelnde Auto.</li>
+      <li>Gegner fahren mit festem Gas wie ein Mensch am Originalregler und drücken vor jeder Weiche zufällig die Weichentaste. Die Weiche auf der zweiten Geraden des Plans wechselt nur in eine Richtung.</li>
+      <li>Zehn Autos gibt es nur in der Simulation: Die echte Control Unit verwaltet höchstens sechs Regler.</li>
+      <li>Das Funkpaket zur Bahn ist ein Platzhalter. Datenrate, Adressen und Paketformat der Carrera-Funkstrecke sind noch nicht entschlüsselt; simuliert wird nur der Zeitablauf (16-ms-Beacon, Failsafe nach 100 ms).</li>
+    </ul>
+  </details>
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="kern.js"></script>
+<script src="szene.js"></script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>

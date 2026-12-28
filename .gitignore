@@ -1,0 +1,44 @@
+.DS_Store
+__pycache__/
+*.pyc
+# KiCad Backups/Locks
+*-backups/
+*.lck
+fp-info-cache
+_autosave-*
+# Messdaten
+*.csv.tmp
+# Python-Umgebungen und Logs
+.venv/
+carreralib.log
+funk-protokoll.jsonl*
+
+# ---- Bleibt auf diesem Mac ----
+# Schlüssel und Zugänge
+*.pem
+*.key
+PiRF-A/Software/sd/user-data
+# Rohvideos, Trainingsbilder, Zwischenstände (über 9 GB, zeigen Wohnung und Menschen)
+*.bin
+/rundenzaehler/aufnahmen/
+/rundenzaehler/testdaten/aufnahmen/
+/rundenzaehler/testdaten/2026-*/
+/rundenzaehler/testdaten/fotos/*mensch*
+/rundenzaehler/werkzeug/ablage/
+/bahn3d/training/
+/bahn3d/netze/
+/bahn3d/bilder/netz.jpg
+/bahn3d/bilder/rennen-40-runden.mp4
+# Rundenlisten und Einstellungen mit Namen der Mitspieler (entstehen beim Fahren neu)
+/rundenzaehler/runden/
+/rundenzaehler/ergebnisse/
+/rundenzaehler/einstellungen.json
+# Interne Notizen
+/SNAPSHOT.md
+/UEBERGABE.md
+/docs/chat-verlauf.md
+/docs/plan-vier-autos.md
+/docs/produktkonzept.md
+/archiv/
+# Artikel: eigenes Repo, bis er erschienen ist
+/artikel/

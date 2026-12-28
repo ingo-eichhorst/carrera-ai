@@ -1,0 +1,734 @@
+{
+"quelle": "Auszug aus den Teilekatalogen des Softy-Bahnplaners (Carrera Evolution/Digital, Stand 21.09.2026)",
+"parts": {
+"13cc008b-a72f-457d-b9cb-a7fee76c2b1e": {
+"names": {
+"de": "1/4 Gerade"
+},
+"partNumber": "20612",
+"center": {
+"x": 0,
+"y": 0,
+"angle": 0
+},
+"attachPoints": [
+{
+"x": 0,
+"y": -148.5,
+"angle": 0,
+"partId": "dd8ba261-6315-4147-9b06-7caca483dcdd",
+"connectorIndices": [
+4
+],
+"autoConnect": true
+},
+{
+"x": 0,
+"y": 148.5,
+"angle": 180,
+"partId": "dd8ba261-6315-4147-9b06-7caca483dcdd",
+"connectorIndices": [
+5
+],
+"autoConnect": true
+}
+]
+},
+"14ad43ad-002c-4499-b5c4-56076614499d": {
+"names": {
+"de": "Kurve K2"
+},
+"partNumber": "20572",
+"center": {
+"x": 3.0310008278896993e-14,
+"y": -495,
+"angle": 0
+},
+"attachPoints": [
+{
+"x": 0,
+"y": -643.5,
+"angle": 0,
+"partId": "b18d7259-18f0-4a8d-98af-b28466d45b19",
+"connectorIndices": [
+4
+],
+"autoConnect": true
+},
+{
+"x": 0,
+"y": -346.5,
+"angle": 0,
+"partId": "cd9ba0a6-a86a-4642-b3ad-6eeb873e34e1",
+"connectorIndices": [
+5
+],
+"autoConnect": true
+}
+]
+},
+"179fa6a1-4004-46e4-abf6-52d541c24c9c": {
+"names": {
+"de": "Randstreifen Pit Stop Lane Einfahrt"
+},
+"partNumber": "20602",
+"center": {
+"x": 0,
+"y": 0,
+"angle": 0
+},
+"attachPoints": []
+},
+"21e4eb5b-c300-445b-b25f-7d57bd7465f3": {
+"names": {
+"de": "Kurve K3"
+},
+"partNumber": "20573",
+"center": {
+"x": 4.2434011590455786e-14,
+"y": -693,
+"angle": 0
+},
+"attachPoints": [
+{
+"x": 0,
+"y": -841.5,
+"angle": 0,
+"partId": "60e5dbe5-6b87-4a7b-82a3-ad40a0223760",
+"connectorIndices": [
+4,
+5
+],
+"autoConnect": true
+},
+{
+"x": 0,
+"y": -544.5,
+"angle": 0,
+"partId": "972c811c-9b04-46b4-9bb2-b995c79afcf0",
+"connectorIndices": [
+6
+],
+"autoConnect": true
+}
+]
+},
+"2d86d309-db83-4b6d-ab38-70bdb245a332": {
+"names": {
+"de": "1/3 Gerade"
+},
+"partNumber": "20611",
+"center": {
+"x": -7.105427357601002e-15,
+"y": 0,
+"angle": 0
+},
+"attachPoints": [
+{
+"x": 0,
+"y": -148.5,
+"angle": 0,
+"partId": "98070b82-b131-499b-9fff-198e54db141f",
+"connectorIndices": [
+4
+],
+"autoConnect": true
+},
+{
+"x": 0,
+"y": 148.5,
+"angle": 180,
+"partId": "98070b82-b131-499b-9fff-198e54db141f",
+"connectorIndices": [
+5
+],
+"autoConnect": true
+}
+]
+},
+"3c1bd7b4-8587-4ac6-959d-e281c144718c": {
+"names": {
+"de": "Boxengasse Ausfahrt"
+},
+"partNumber": "30356",
+"center": {
+"x": 0,
+"y": 0,
+"angle": 0
+},
+"attachPoints": [
+{
+"x": 0,
+"y": -99,
+"angle": 0,
+"partId": "928b2b38-a861-43ae-a525-412388bd39aa",
+"connectorIndices": [
+5
+],
+"autoConnect": true
+}
+]
+},
+"3c6d71a2-baac-455a-843d-38cc15f4f74f": {
+"names": {
+"de": "Außenrand 1/60"
+},
+"partNumber": "20561",
+"center": {
+"x": 2.7279007451007292e-14,
+"y": -445.5,
+"angle": 0
+},
+"attachPoints": []
+},
+"4187668d-ee71-440a-9bb2-6e400e017416": {
+"names": {
+"de": "Standardgerade 34,5cm"
+},
+"partNumber": "20509",
+"center": {
+"x": 0,
+"y": 0,
+"angle": 0
+},
+"attachPoints": [
+{
+"x": 0,
+"y": -148.5,
+"angle": 0,
+"partId": "572355ed-e23f-4ab4-949b-ba507dab1da9",
+"connectorIndices": [
+1,
+2
+],
+"autoConnect": true
+},
+{
+"x": 0,
+"y": 148.5,
+"angle": 180,
+"partId": "572355ed-e23f-4ab4-949b-ba507dab1da9",
+"connectorIndices": [
+5,
+6
+],
+"autoConnect": true
+}
+]
+},
+"5030736a-881d-45cc-b549-c765d5d66f10": {
+"names": {
+"de": "Boxengasse Verlängerung"
+},
+"partNumber": "30341",
+"center": {
+"x": 0,
+"y": 0,
+"angle": 0
+},
+"attachPoints": [
+{
+"x": 0,
+"y": -99,
+"angle": 0,
+"partId": "572355ed-e23f-4ab4-949b-ba507dab1da9",
+"connectorIndices": [
+1,
+2
+],
+"autoConnect": true
+},
+{
+"x": 0,
+"y": 99,
+"angle": 180,
+"partId": "572355ed-e23f-4ab4-949b-ba507dab1da9",
+"connectorIndices": [
+4,
+5
+],
+"autoConnect": true
+}
+]
+},
+"54affb79-55c4-4b44-9212-6065b266d74f": {
+"names": {
+"de": "Standardgerade 34,5cm (ohne Mittelstreifen)"
+},
+"partNumber": "20509",
+"center": {
+"x": 0,
+"y": 0,
+"angle": 0
+},
+"attachPoints": [
+{
+"x": 0,
+"y": -148.5,
+"angle": 0,
+"partId": "572355ed-e23f-4ab4-949b-ba507dab1da9",
+"connectorIndices": [
+1,
+2
+],
+"autoConnect": true
+},
+{
+"x": 0,
+"y": 148.5,
+"angle": 180,
+"partId": "572355ed-e23f-4ab4-949b-ba507dab1da9",
+"connectorIndices": [
+5,
+6
+],
+"autoConnect": true
+}
+]
+},
+"572355ed-e23f-4ab4-949b-ba507dab1da9": {
+"names": {
+"de": "Randstreifen 1/1"
+},
+"partNumber": "20560",
+"center": {
+"x": 0,
+"y": 0,
+"angle": 0
+},
+"attachPoints": []
+},
+"5834c549-9361-41fd-9b23-497f416ed222": {
+"names": {
+"de": "Innenrand 1/60"
+},
+"partNumber": "20551",
+"center": {
+"x": 9.093002483669097e-15,
+"y": -148.5,
+"angle": 0
+},
+"attachPoints": []
+},
+"60e5dbe5-6b87-4a7b-82a3-ad40a0223760": {
+"names": {
+"de": "Außenrand 3/30"
+},
+"partNumber": "20563",
+"center": {
+"x": 5.152701407412488e-14,
+"y": -841.5,
+"angle": 0
+},
+"attachPoints": []
+},
+"6e7e4f2a-a8c6-40ed-b70c-a5441b257fc0": {
+"names": {
+"de": "Control Unit"
+},
+"partNumber": "30352",
+"center": {
+"x": 0,
+"y": 0,
+"angle": 0
+},
+"attachPoints": [
+{
+"x": 0,
+"y": -148.5,
+"angle": 0,
+"partId": "572355ed-e23f-4ab4-949b-ba507dab1da9",
+"connectorIndices": [
+1,
+2
+],
+"autoConnect": true
+}
+]
+},
+"90d9246f-5810-40b8-931c-cefc64ea5e52": {
+"names": {
+"de": "Weiche links 1/2"
+},
+"partNumber": "30343",
+"center": {
+"x": 0,
+"y": 0,
+"angle": 0
+},
+"attachPoints": [
+{
+"x": 0,
+"y": -148.5,
+"angle": 0,
+"partId": "572355ed-e23f-4ab4-949b-ba507dab1da9",
+"connectorIndices": [
+1,
+2
+],
+"autoConnect": true
+},
+{
+"x": 0,
+"y": 148.5,
+"angle": 180,
+"partId": "572355ed-e23f-4ab4-949b-ba507dab1da9",
+"connectorIndices": [
+3,
+4
+],
+"autoConnect": true
+}
+]
+},
+"922a48bb-adb1-4099-ae2d-dcb98f1774aa": {
+"names": {
+"de": "Innenrand 4/15"
+},
+"partNumber": "20593",
+"center": {
+"x": 4.546501241834549e-14,
+"y": -742.5,
+"angle": 0
+},
+"attachPoints": []
+},
+"928b2b38-a861-43ae-a525-412388bd39aa": {
+"names": {
+"de": "Randstreifen Pit Stop Lane Ausfahrt"
+},
+"partNumber": "20602",
+"center": {
+"x": 0,
+"y": 0,
+"angle": 0
+},
+"attachPoints": []
+},
+"92e03903-9954-4455-b7dc-7bb92b135c9e": {
+"names": {
+"de": "Innenrand 1/30"
+},
+"partNumber": "20590",
+"center": {
+"x": 9.093002483669097e-15,
+"y": -148.5,
+"angle": 0
+},
+"attachPoints": []
+},
+"972c811c-9b04-46b4-9bb2-b995c79afcf0": {
+"names": {
+"de": "Innenrand 3/30"
+},
+"partNumber": "20592",
+"center": {
+"x": 3.334100910678669e-14,
+"y": -544.5,
+"angle": 0
+},
+"attachPoints": []
+},
+"973b8e2d-2396-4b50-a3e3-c1c870ccb00d": {
+"names": {
+"de": "Außenrand 1/30"
+},
+"partNumber": "20567",
+"center": {
+"x": 0,
+"y": -445.5,
+"angle": 0
+},
+"attachPoints": []
+},
+"98070b82-b131-499b-9fff-198e54db141f": {
+"names": {
+"de": "Randstreifen 1/3"
+},
+"partNumber": "20588",
+"center": {
+"x": 0,
+"y": 0,
+"angle": 0
+},
+"attachPoints": []
+},
+"aa97e287-ce3c-4636-8961-1977a82dc130": {
+"names": {
+"de": "Außenrand 4/15"
+},
+"partNumber": "20568",
+"center": {
+"x": 6.365101738568369e-14,
+"y": -1039.5,
+"angle": 0
+},
+"attachPoints": []
+},
+"b0bb4b7f-8ead-4c0f-9f95-13d023b8de78": {
+"names": {
+"de": "Weiche links 2/2"
+},
+"partNumber": "30343",
+"center": {
+"x": 0,
+"y": 0,
+"angle": 0
+},
+"attachPoints": [
+{
+"x": 0,
+"y": -148.5,
+"angle": 0,
+"partId": "572355ed-e23f-4ab4-949b-ba507dab1da9",
+"connectorIndices": [
+0,
+1
+],
+"autoConnect": true
+},
+{
+"x": 0,
+"y": 148.5,
+"angle": 180,
+"partId": "572355ed-e23f-4ab4-949b-ba507dab1da9",
+"connectorIndices": [
+4,
+5
+],
+"autoConnect": true
+}
+]
+},
+"b18d7259-18f0-4a8d-98af-b28466d45b19": {
+"names": {
+"de": "Außenrand 2/30"
+},
+"partNumber": "20562",
+"center": {
+"x": 3.940301076256609e-14,
+"y": -643.5,
+"angle": 0
+},
+"attachPoints": []
+},
+"c8ab5e58-e87f-4fb9-a71e-45687f44596e": {
+"names": {
+"de": "Kurve K4"
+},
+"partNumber": "20578",
+"center": {
+"x": 5.4558014902014584e-14,
+"y": -891,
+"angle": 0
+},
+"attachPoints": [
+{
+"x": 0,
+"y": -1039.5,
+"angle": 0,
+"partId": "aa97e287-ce3c-4636-8961-1977a82dc130",
+"connectorIndices": [
+4
+],
+"autoConnect": true
+},
+{
+"x": 0,
+"y": -742.5,
+"angle": 0,
+"partId": "922a48bb-adb1-4099-ae2d-dcb98f1774aa",
+"connectorIndices": [
+5
+],
+"autoConnect": true
+}
+]
+},
+"cc253612-a0cb-4b17-b940-18460c337acb": {
+"names": {
+"de": "Kurve K1"
+},
+"partNumber": "20571",
+"center": {
+"x": 1.8186004967338195e-14,
+"y": -297,
+"angle": 0
+},
+"attachPoints": [
+{
+"x": 0,
+"y": -445.5,
+"angle": 0,
+"partId": "3c6d71a2-baac-455a-843d-38cc15f4f74f",
+"connectorIndices": [
+4,
+5
+],
+"autoConnect": true
+},
+{
+"x": 0,
+"y": -148.5,
+"angle": 0,
+"partId": "5834c549-9361-41fd-9b23-497f416ed222",
+"connectorIndices": [
+6,
+7
+],
+"autoConnect": true
+}
+]
+},
+"cd9ba0a6-a86a-4642-b3ad-6eeb873e34e1": {
+"names": {
+"de": "Innenrand 2/30"
+},
+"partNumber": "20591",
+"center": {
+"x": 2.1217005795227893e-14,
+"y": -346.5,
+"angle": 0
+},
+"attachPoints": []
+},
+"d33c5415-691d-4941-9f6c-2dc1095279d6": {
+"names": {
+"de": "Boxengasse Einfahrt"
+},
+"partNumber": "30356",
+"center": {
+"x": 0,
+"y": 0,
+"angle": 0
+},
+"attachPoints": [
+{
+"x": 0,
+"y": -99,
+"angle": 0,
+"partId": "179fa6a1-4004-46e4-abf6-52d541c24c9c",
+"connectorIndices": [
+5
+],
+"autoConnect": true
+}
+]
+},
+"dd8ba261-6315-4147-9b06-7caca483dcdd": {
+"names": {
+"de": "Randstreifen 1/4"
+},
+"partNumber": "20589",
+"center": {
+"x": 0,
+"y": 0,
+"angle": 0
+},
+"attachPoints": []
+},
+"e8ef2ee8-0e6b-4c09-93ef-81c3720daa97": {
+"names": {
+"de": "Kurve K1/30"
+},
+"partNumber": "20577",
+"center": {
+"x": 1.8186004967338195e-14,
+"y": -297,
+"angle": 0
+},
+"attachPoints": [
+{
+"x": 0,
+"y": -445.5,
+"angle": 0,
+"partId": "973b8e2d-2396-4b50-a3e3-c1c870ccb00d",
+"connectorIndices": [
+4
+],
+"autoConnect": true
+},
+{
+"x": 0,
+"y": -148.5,
+"angle": 0,
+"partId": "92e03903-9954-4455-b7dc-7bb92b135c9e",
+"connectorIndices": [
+5
+],
+"autoConnect": true
+}
+]
+},
+"ea0e0253-433c-42a7-bf49-cb2016129d4e": {
+"names": {
+"de": "Weiche rechts 2/2"
+},
+"partNumber": "30345",
+"center": {
+"x": 0,
+"y": 0,
+"angle": 0
+},
+"attachPoints": [
+{
+"x": 0,
+"y": -148.5,
+"angle": 0,
+"partId": "572355ed-e23f-4ab4-949b-ba507dab1da9",
+"connectorIndices": [
+1,
+2
+],
+"autoConnect": true
+},
+{
+"x": 0,
+"y": 148.5,
+"angle": 180,
+"partId": "572355ed-e23f-4ab4-949b-ba507dab1da9",
+"connectorIndices": [
+5,
+6
+],
+"autoConnect": true
+}
+]
+},
+"ec739659-be97-4a2e-b88b-e424d611a204": {
+"names": {
+"de": "Weiche rechts 1/2"
+},
+"partNumber": "30345",
+"center": {
+"x": 0,
+"y": 0,
+"angle": 0
+},
+"attachPoints": [
+{
+"x": 0,
+"y": -148.5,
+"angle": 0,
+"partId": "572355ed-e23f-4ab4-949b-ba507dab1da9",
+"connectorIndices": [
+1,
+2
+],
+"autoConnect": true
+},
+{
+"x": 0,
+"y": 148.5,
+"angle": 180,
+"partId": "572355ed-e23f-4ab4-949b-ba507dab1da9",
+"connectorIndices": [
+3,
+4
+],
+"autoConnect": true
+}
+]
+}
+}
+}

@@ -1,0 +1,13 @@
+﻿Position;je Pi;zwei Pis;Bauteil;Spezifikation;Beispiel;Link
+RF1;1;2;nRF24L01+;3,3 V, 2 × 4, PCB-Antenne, ohne PA/LNA;Botland;https://botland.de/funkmodule/1687-funkmodul-nrf24l01-24-ghz-tht-transceiver-schwarz-5903351242721.html
+J1;1;2;Buchse 2 × 20;Gerade, RM 2,54 mm, Höhe ca. 8,5 mm;BerryBase;https://www.berrybase.de/buchsenleiste-2x-20-polig-rm-2-54-h-8-4-gerade
+J2;1;2;Buchse 2 × 4;Gerade, RM 2,54 mm, Höhe ca. 8,5 mm;Pollin;https://www.pollin.de/p/connfly-electronic-buchsenleiste-vergoldet-2x-4-polig-451351
+R1, R2;2;4;10 kΩ;Axial 0207, liegend, RM 7,62 mm;BerryBase;https://www.berrybase.de/metallschichtwiderstand-10-0-kohm-0-6w-1-0207-axial-durchsteckmontage
+C1;1;2;100 nF;Keramik, RM 2,5 mm, ca. 5 × 2,5 mm;BerryBase;https://www.berrybase.de/keramikkondensator-100nf-50v-10-tht-2-54mm
+C2;1;2;10 µF;Elko, ≥ 6,3 V, Ø 5 mm, RM 2,0 mm;BerryBase;https://www.berrybase.de/elektrolytkondensator-10-f-50v-1050c-1-radial-tht
+PCB;1;2;PiRF Rev. A;FR4, 2 Lagen, 1,6 mm, 35 µm Kupfer;Gerber-ZIP;
+H1, H2;2;4;Halter optional;M2,5 Nylon, Höhe nach Trockenprobe;–;
+Kabel;8;16;Nur Direktaufbau;Buchse/Buchse, 2,54 mm, ≤ 10 cm;komputer;https://www.komputer.de/zen/index.php?language=de&main_page=product_info&products_id=680
+SB;1;2;Steckbrett 400 Kontakte;Nur Steckbrettaufbau (docs/steckplan);Botland;https://botland.de/kontaktplatten/19942-justpi-kontaktplatte-400-locher-5904422328627.html
+Kabel FM;8;16;Nur Steckbrettaufbau;Buchse/Stecker, 10 cm (40er-Pack reicht für 2 Pis);Botland;https://botland.de/anschlussdrahte-weiblich-mannlich/19949-verbindungskabel-buchse-stecker-justpi-10cm-40st-5904422328696.html
+Kabel FF;4;8;Nur Steckbrettaufbau;Buchse/Buchse, 10 cm (40er-Pack reicht für 2 Pis);Botland;https://botland.de/buchse-buchse-verbindungsdrahte/19948-buchse-buchse-verbindungskabel-justpi-10cm-40st-5904422328672.html
